@@ -11,7 +11,7 @@ MarkIntents 关注 AI 技术和组织变化，沿用两类资讯。
 
 [完整来源清单](docs/editorial-standard.md#来源清单)
 
-以 Asia/Shanghai 当天为范围，只收录当天首次公开发布的实质变化或可借鉴的观点，按实际合格条数收录。同一事件或观点只收录一次。
+以北京时间记录检查窗口，从上次完成检查的截止时间接续到本次截止时间，跨日发布的内容一并核对。按实际合格条数收录，同一事件或观点只收录一次。
 
 ## 内容整理与发布方式
 
@@ -39,7 +39,7 @@ url: https://example.com/
 ```
 
 - `slug` 全站唯一，只能用小写英文字母、数字和连字符；发布后尽量不要修改，避免旧链接失效。
-- `date` 使用 Asia/Shanghai 当天的 `YYYY-MM-DD`，须与核实后的原文首发日期一致。`kind` 只能填 `primitive` 或 `insight`，链接必须以 `https://` 或 `http://` 开头。
+- `date` 使用本期的 Asia/Shanghai 日期，格式为 `YYYY-MM-DD`。原文首发时间另记在核验报告。`kind` 只能填 `primitive` 或 `insight`，链接必须以 `https://` 或 `http://` 开头。
 - 上方字段支持普通单行文本，也支持 JSON 格式的双引号字符串，如 `vendor: "示例公司"`。如果字段包含双引号或需要转义，请使用 JSON 字符串语法。此处只支持本说明列出的字段，不支持完整 YAML 语法。
 - `#` 后是一行标题，下面写一段摘要。页面支持摘要中的反引号代码标记，不支持完整 Markdown 排版。
 - 可选择添加证据字段：引用用 `evidenceType: quote`、`evidenceText: "引用内容"`、可选 `evidenceCite: "来源"`；指标用 `evidenceType: metrics` 和 `evidenceItems: ["指标一", "指标二"]`。字段写在第二个 `---` 之前。

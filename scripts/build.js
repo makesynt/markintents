@@ -6,7 +6,38 @@ const root = path.resolve(__dirname, '..');
 const contentDir = path.join(root, 'content');
 const audioDir = path.join(root, 'audio');
 const outputDir = path.join(root, 'dist');
+const articleDir = path.join(outputDir, 'articles');
 const allowedKeys = new Set(['slug', 'date', 'vendor', 'genre', 'kind', 'url', 'evidenceType', 'evidenceText', 'evidenceCite', 'evidenceItems']);
+const videoHosts = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtu.be']);
+
+function escapeHtml(text) {
+  return text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+}
+
+function renderInline(text) {
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+}
+
+function renderArticleBlock(block) {
+  const heading = /^##[ \t]+([^\n]+)(?:\n([\s\S]+))?$/.exec(block);
+  if (!heading) return `<p>${renderInline(block)}</p>`;
+  const [, title, paragraph] = heading;
+  return `<h2>${renderInline(title)}</h2>${paragraph ? `\n<p>${renderInline(paragraph)}</p>` : ''}`;
+}
+
+function renderArticle(template, signal, blocks) {
+  const values = {
+    title: escapeHtml(signal.title),
+    description: escapeHtml(signal.summary.replace(/`/g, '')),
+    summary: renderInline(signal.summary),
+    date: escapeHtml(signal.date),
+    metadata: escapeHtml(`${signal.vendor} · ${signal.genre}`),
+    permalink: `../#${signal.slug}`,
+    source: escapeHtml(signal.url),
+    body: blocks.map(renderArticleBlock).join('\n')
+  };
+  return template.replace(/\{\{([a-z]+)\}\}/g, (_, key) => values[key]);
+}
 
 function filesIn(directory) {
   return fs.readdirSync(directory, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name, 'en')).flatMap(entry => {
@@ -58,9 +89,15 @@ function parseSignal(file) {
   try { url = new URL(fields.url); } catch { throw new Error('url must be an absolute http(s) URL'); }
   if (!['http:', 'https:'].includes(url.protocol)) throw new Error('url must be an absolute http(s) URL');
   const title = match[2].trim();
-  const summary = match[3].trim();
-  if (!title || !summary || /\n\s*\n/.test(summary)) throw new Error('title and a single summary paragraph are required');
+  const [summary, ...article] = match[3].trim().split(/\n(?:[ \t]*\n)+/);
+  if (!title || !summary) throw new Error('title and a summary paragraph are required');
+  const isVideo = videoHosts.has(url.hostname);
+  if (isVideo && !article.some(block => !/^##[ \t]+[^\n]+$/.test(block))) {
+    throw new Error('YouTube items need article text after the summary and a blank line');
+  }
+  if (!isVideo && article.length) throw new Error('non-video items need a single summary paragraph');
   const result = { slug: fields.slug, date: fields.date, ...weekDetails(fields.date), vendor: fields.vendor, genre: fields.genre, kind: fields.kind, title, url: fields.url, summary: summary.replace(/\n/g, ' ') };
+  if (isVideo) result.articleUrl = `articles/${fields.slug}.html`;
   const evidenceKeys = ['evidenceType', 'evidenceText', 'evidenceCite', 'evidenceItems'];
   if (evidenceKeys.some(key => Object.hasOwn(fields, key))) {
     if (fields.evidenceType === 'quote' && typeof fields.evidenceText === 'string' && fields.evidenceText.trim() && (!Object.hasOwn(fields, 'evidenceCite') || typeof fields.evidenceCite === 'string') && !Object.hasOwn(fields, 'evidenceItems')) {
@@ -70,23 +107,38 @@ function parseSignal(file) {
       result.evidence = { type: 'metrics', items: fields.evidenceItems };
     } else throw new Error('invalid evidence fields; see README');
   }
-  return result;
+  return { signal: result, article };
 }
 
 const seen = new Set();
-const signals = filesIn(contentDir).map(file => {
+const entries = filesIn(contentDir).map(file => {
   try {
-    const signal = parseSignal(file);
+    const { signal, article } = parseSignal(file);
     if (seen.has(signal.slug)) throw new Error(`duplicate slug: ${signal.slug}`);
     seen.add(signal.slug);
-    return signal;
+    return { signal, article };
   } catch (error) { throw new Error(`${path.relative(root, file)}: ${error.message}`); }
-}).sort((a, b) => b.date.localeCompare(a.date));
+});
+const signals = entries.map(entry => entry.signal).sort((a, b) => b.date.localeCompare(a.date));
 if (!signals.length) throw new Error('No Markdown signals found in content/');
 fs.mkdirSync(outputDir, { recursive: true });
 for (const name of fs.readdirSync(outputDir)) {
   if (/^(?:content(?:-[0-9a-f]{16})?\.js|archive-[0-9a-f]{16}\.json)$/.test(name)) {
     fs.unlinkSync(path.join(outputDir, name));
+  }
+}
+const template = fs.readFileSync(path.join(root, 'templates', 'article.html'), 'utf8');
+const articleFiles = new Set();
+fs.mkdirSync(articleDir, { recursive: true });
+for (const { signal, article } of entries) {
+  if (!signal.articleUrl) continue;
+  const file = path.basename(signal.articleUrl);
+  articleFiles.add(file);
+  fs.writeFileSync(path.join(articleDir, file), renderArticle(template, signal, article));
+}
+for (const file of fs.readdirSync(articleDir, { withFileTypes: true })) {
+  if (file.isFile() && /^[a-z0-9]+(?:-[a-z0-9]+)*\.html$/.test(file.name) && !articleFiles.has(file.name)) {
+    fs.unlinkSync(path.join(articleDir, file.name));
   }
 }
 const latestDate = signals[0].date;

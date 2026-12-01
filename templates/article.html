@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="{{description}}" />
+  <title>{{title}} · MarkIntents</title>
+  <script>
+    try {
+      var theme = localStorage.getItem('markintents-theme');
+      if (theme === 'dark' || theme === 'light') document.documentElement.style.colorScheme = theme;
+    } catch (error) {}
+  </script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --paper: light-dark(#f8f7f3, #131312);
+      --ink: light-dark(#171715, #eceae4);
+      --body: light-dark(#2c2c29, #c2c0b8);
+      --muted: light-dark(#575652, #a9a79d);
+      --border: light-dark(#e6e4dd, #383631);
+      --accent: light-dark(#2e6053, #7ac2ae);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: system-ui, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    }
+    a { color: var(--accent); text-underline-offset: .22em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    nav, main { width: min(100% - 2.5rem, 42rem); margin-inline: auto; }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .6rem 1rem;
+      align-items: baseline;
+      padding-block: 1.2rem;
+      border-bottom: 1px solid var(--border);
+      font-size: .875rem;
+    }
+    .brand { color: var(--ink); font-size: 1rem; font-weight: 650; }
+    main { padding-block: clamp(2rem, 5vw, 4rem) 3rem; }
+    .meta { color: var(--muted); font-size: .875rem; line-height: 1.6; }
+    h1 { margin: .75rem 0 1.25rem; font-size: clamp(1.75rem, 5vw, 2.625rem); line-height: 1.36; }
+    h2 { margin: 1.85rem 0 .6rem; font-size: 1.2rem; line-height: 1.45; }
+    article p { margin: 0 0 1rem; color: var(--body); font-size: 1rem; line-height: 1.85; overflow-wrap: anywhere; }
+    article .summary { color: var(--ink); font-size: 1.075rem; }
+    code { font-family: ui-monospace, monospace; font-size: .9em; }
+    footer { margin-top: 2rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font-size: .95rem; }
+  </style>
+</head>
+<body>
+  <nav aria-label="站内导航">
+    <a class="brand" href="../">MarkIntents</a>
+    <a href="{{permalink}}">返回资讯条目</a>
+  </nav>
+  <main>
+    <article>
+      <header>
+        <div class="meta"><time datetime="{{date}}">{{date}}</time> · {{metadata}}</div>
+        <h1>{{title}}</h1>
+        <p class="summary">{{summary}}</p>
+      </header>
+      {{body}}
+      <footer><a href="{{source}}" target="_blank" rel="noopener noreferrer">在 YouTube 查看原视频</a></footer>
+    </article>
+  </main>
+</body>
+</html>

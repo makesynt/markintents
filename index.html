@@ -1161,6 +1161,8 @@
         var badgeIcon = isInsight ? ICON_INSIGHT_12 : ICON_PRIMITIVE_12;
         var badgeLabel = isInsight ? 'Insight' : 'Primitive';
         var dividerClass = isLastInGroup ? '' : ' border-b border-[var(--border-hairline)]';
+        var headlineUrl = item.articleUrl || item.url;
+        var externalLinkAttrs = item.articleUrl ? '' : ' target="_blank" rel="noopener noreferrer"';
 
         var metaLabel = includeShortDate
           ? formatShortDotDate(item.date) + ' · ' + item.vendor + ' · ' + item.genre
@@ -1177,12 +1179,12 @@
         var evidenceHtml = renderEvidenceAnchor(item.evidence);
 
         return (
-          '<article id="' + escapeHtml(item.slug) + '" class="signal-entry py-3 sm:py-3.5' + dividerClass + '" data-entry-url="' + escapeHtml(item.url) + '">' +
+          '<article id="' + escapeHtml(item.slug) + '" class="signal-entry py-3 sm:py-3.5' + dividerClass + '">' +
             '<!-- Row 1: Flush-Left 14px Semibold Headline + Inline Vendor & Genre Meta -->' +
             '<h2 class="text-[14px] font-semibold text-[var(--ink-primary)] leading-[1.45] tracking-[-0.01em] m-0">' +
-              '<a href="' + escapeHtml(item.url) + '" target="_blank" rel="noopener noreferrer" class="entry-headline-link inline">' +
+              '<a href="' + escapeHtml(headlineUrl) + '"' + externalLinkAttrs + ' class="entry-headline-link inline">' +
                 '<span class="headline-text">' + escapeHtml(item.title) + '</span>' +
-                ICON_OUTBOUND_11 +
+                (item.articleUrl ? '' : ICON_OUTBOUND_11) +
               '</a>' +
               '<a href="#' + escapeHtml(item.slug) + '" data-slug-link="' + escapeHtml(item.slug) + '" class="inline-block font-mono-tech text-[11px] font-normal text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors ml-2 whitespace-nowrap no-underline">' +
                 escapeHtml(metaLabel) +
@@ -1606,9 +1608,11 @@
           kbFocusIndex = kbFocusIndex > 0 ? kbFocusIndex - 1 : entries.length - 1;
           applyKeyboardFocus();
         } else if (e.key === 'Enter' && kbFocusIndex >= 0 && kbFocusIndex < entries.length) {
-          var targetUrl = entries[kbFocusIndex].getAttribute('data-entry-url');
-          if (targetUrl) {
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+          if (['A', 'BUTTON', 'SUMMARY', 'AUDIO'].includes(tag)) return;
+          var headline = entries[kbFocusIndex].querySelector('.entry-headline-link');
+          if (headline) {
+            e.preventDefault();
+            headline.click();
           }
         } else if (e.key === 'Escape' && kbFocusIndex !== -1) {
           kbFocusIndex = -1;

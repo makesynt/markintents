@@ -31,7 +31,7 @@
 
 ### Insight
 
-优先从 MIT Sloan 和 INSEAD Knowledge 选有具体做法的组织案例。California Management Review 和麦肯锡用于补充。工程博客侧重可核验的 AI 实现、测试、上线和团队实践，也可按选题补查其他工程复盘与研究原文。三个 YouTube 频道的演讲和访谈按下文的字幕、讲稿和时间戳要求核验。
+优先从 MIT Sloan 和 INSEAD Knowledge 选有具体做法的组织案例。California Management Review 和麦肯锡用于补充。工程博客侧重可核验的 AI 实现、测试、上线和团队实践，也可按选题补查其他工程复盘与研究原文。YouTube 频道的演讲和访谈按下文的字幕、讲稿和时间戳要求核验。
 
 | 来源 | 关注入口 |
 | --- | --- |
@@ -46,6 +46,11 @@
 | AI Engineer | [YouTube 频道](https://www.youtube.com/@aiDotEngineer) |
 | Stanford HAI | [YouTube 频道](https://www.youtube.com/@stanfordhai) |
 | MIT Sloan 视频 | [YouTube 频道](https://www.youtube.com/@MITSloan) |
+| The Pragmatic Engineer | [YouTube 频道](https://www.youtube.com/@pragmaticengineer) · [频道订阅](https://www.youtube.com/feeds/videos.xml?channel_id=UCPbwhExawYrn9xxI21TFfyw) |
+| Lenny’s Podcast | [YouTube 频道](https://www.youtube.com/@LennysPodcast) · [频道订阅](https://www.youtube.com/feeds/videos.xml?channel_id=UC6t1O76G0jYXOAoYCm153dA) |
+| DeepLearning.AI | [YouTube 频道](https://www.youtube.com/channel/UCcIXc5mJsHVYTZR1maL5l9w) · [频道订阅](https://www.youtube.com/feeds/videos.xml?channel_id=UCcIXc5mJsHVYTZR1maL5l9w) |
+
+The Pragmatic Engineer 和 Lenny’s Podcast 分别关注工程交付和产品团队的 AI 实践。DeepLearning.AI 优先选 AI Dev 大会中有代码演示或可复用案例的场次。
 
 ## 筛选与排序
 

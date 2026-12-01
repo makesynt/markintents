@@ -645,6 +645,7 @@
             player.className = 'ballad-recording';
             player.setAttribute('aria-label', song.title);
             player.controls = true;
+            player.loop = true;
             player.preload = 'none';
             player.src = song.audioSrc;
 
@@ -823,11 +824,8 @@
 
         var nextElapsed = getSongElapsed(activeSongId) + delta;
         if (nextElapsed >= song.duration) {
-          setSongElapsed(activeSongId, 0);
-          songPlaying = false;
+          nextElapsed = 0;
           lastTriggeredStep = -1;
-          syncAllSongCardsUI();
-          return;
         }
 
         setSongElapsed(activeSongId, nextElapsed);

@@ -9,4 +9,4 @@ url: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/c
 
 # Google DeepMind 发布细胞反应预测模型 CellGemma
 
-Google DeepMind 发布开放研究模型 CellGemma，用于预测人体细胞对候选干预的反应。官方以癌症研究说明它可以帮助排序后续验证的候选方案，预测结果仍需实验核验。
+Google DeepMind 发布开放研究模型 CellGemma，用于预测人体细胞对候选干预的反应，帮助研究人员决定优先验证哪些方案。Google 在发布文中介绍了一个癌症研究案例，模型辅助筛选的候选方案随后在实验室复核。模型输出用于形成待验证的研究假设。

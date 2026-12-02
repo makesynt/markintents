@@ -7,6 +7,6 @@ kind: primitive
 url: https://github.com/anthropics/claude-code/releases/tag/v2.1.334
 ---
 
-# Claude Code 的本地审查支持子目录 REVIEW.md
+# Claude Code 本地审查可按目录应用 REVIEW.md
 
-Claude Code v2.1.334 扩大了 `/code-review` 的规则查找范围。本地审查已提交的变更时，也会采用变更所在路径上级目录里的 `REVIEW.md`，团队可以为不同模块编写各自的检查规则。
+Claude Code v2.1.334 让本地 `/code-review` 在审查已提交的变更时，也读取变更文件上级目录中的 `REVIEW.md`。例如，修改 `packages/billing/invoice.ts` 后，审查可以参考 `packages/billing/REVIEW.md` 中的金额舍入规则。团队可以把模块专属的检查项就近维护。

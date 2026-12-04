@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+SC:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Noto+Serif+SC:wght@400;500&display=swap"
     rel="stylesheet"
   />
 
@@ -297,10 +297,16 @@
     .entry-title {
       grid-area: headline;
       margin: 0;
+      font-family: SimSun, 'Songti SC', STSong, 'Noto Serif SC', serif;
       font-size: 1.125rem;
       font-weight: 600;
       line-height: 1.45;
       overflow-wrap: anywhere;
+    }
+
+    .headline-latin {
+      font-family: 'Newsreader', Georgia, serif;
+      font-weight: 500;
     }
 
     .entry-source {
@@ -510,7 +516,7 @@
               </g>
             </svg>
 
-            <span class="brand-wordmark font-serif-en font-semibold tracking-[-0.02em] leading-none">
+            <span class="brand-wordmark font-serif-en font-normal tracking-[-0.02em] leading-none">
               MarkIntents
             </span>
           </button>
@@ -1274,9 +1280,15 @@
         var sourceUrl = escapeHtml(item.url);
         var headlineUrl = item.articleUrl ? escapeHtml(item.articleUrl) : sourceUrl;
         var externalLinkAttrs = item.articleUrl ? '' : ' target="_blank" rel="noopener noreferrer"';
+        var headlineText = isArchive ? escapeHtml(item.title) : item.title
+          .split(/([\p{Script=Latin}0-9][\x20-\x7e\p{Script=Latin}]*)/u)
+          .map(function (part, index) {
+            var safeText = escapeHtml(part);
+            return index % 2 ? '<span class="headline-latin">' + safeText + '</span>' : safeText;
+          }).join('');
         var headlineLink =
           '<a href="' + headlineUrl + '"' + externalLinkAttrs + ' class="entry-headline-link inline">' +
-            '<span class="headline-text">' + escapeHtml(item.title) + '</span>' +
+            '<span class="headline-text">' + headlineText + '</span>' +
             (item.articleUrl ? '' : ICON_OUTBOUND_11) +
           '</a>';
         var summary = formatInlineTokens(item.summary);

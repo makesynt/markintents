@@ -146,6 +146,10 @@
       transform: translateX(0.9px);
     }
 
+    .brand-wordmark {
+      font-size: 1.625rem;
+    }
+
     /* Theme Toggle Button & Icon Visibility */
     .theme-toggle-btn {
       color: var(--ink-muted);
@@ -250,6 +254,117 @@
     .signal-entry.is-kb-focused::before {
       opacity: 1;
       transform: scaleY(1);
+    }
+
+    .site-shell {
+      width: min(calc(100% - 2rem), 63.375rem);
+      margin-inline: auto;
+    }
+
+    .signal-entry--latest {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) fit-content(12rem);
+      grid-template-areas:
+        "kind ."
+        "headline source"
+        "details .";
+      align-items: baseline;
+      gap: 0.375rem 1.75rem;
+      padding-block: 1.125rem;
+    }
+
+    .entry-kind {
+      grid-area: kind;
+      justify-self: start;
+      color: var(--color-primitive);
+      font-size: 0.6875rem;
+      font-weight: 600;
+      line-height: 1.4;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .entry-kind--insight {
+      color: var(--color-insight);
+    }
+
+    .entry-kind:hover,
+    .entry-source {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+
+    .entry-title {
+      grid-area: headline;
+      margin: 0;
+      font-size: 1.125rem;
+      font-weight: 600;
+      line-height: 1.45;
+      overflow-wrap: anywhere;
+    }
+
+    .entry-source {
+      grid-area: source;
+      justify-self: end;
+      color: var(--ink-secondary);
+      font-size: 0.8125rem;
+      line-height: 1.4;
+      text-align: right;
+      text-decoration-color: var(--underline-hover);
+      overflow-wrap: anywhere;
+    }
+
+    .entry-source:hover {
+      color: var(--ink-primary);
+      text-decoration-color: currentColor;
+    }
+
+    .entry-details {
+      grid-area: details;
+      max-width: 46rem;
+      color: var(--ink-secondary);
+      overflow-wrap: anywhere;
+    }
+
+    .entry-summary {
+      margin: 0;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 37.5rem) {
+      .signal-entry--latest {
+        grid-template-columns: minmax(0, 1fr) fit-content(60%);
+        grid-template-areas:
+          "kind source"
+          "headline headline"
+          "details details";
+        column-gap: 0.75rem;
+        padding-block: 1rem;
+      }
+
+      .entry-title {
+        font-size: 1rem;
+      }
+    }
+
+    @media (max-width: 36rem) {
+      .masthead-inner {
+        flex-wrap: wrap;
+        row-gap: 0.375rem;
+      }
+
+      .masthead-controls {
+        width: 100%;
+      }
+
+      .masthead-divider {
+        margin-left: auto;
+      }
+
+      .signal-entry {
+        scroll-margin-top: 6.75rem;
+      }
     }
 
     @keyframes permalinkBreath {
@@ -368,8 +483,7 @@
   </style>
 </head>
 <body>
-  <!-- Golden Reading Measure Container: Full-Height Flex Column -->
-  <div class="min-h-screen flex flex-col max-w-[760px] mx-auto px-6">
+  <div class="site-shell min-h-screen flex flex-col">
 
     <!-- ========================================================================
          1. Sticky Minimal Masthead
@@ -378,8 +492,8 @@
       class="sticky top-0 z-20 backdrop-blur-md pt-5 sm:pt-6 border-b border-[var(--border-hairline)]"
       style="background-color: var(--bg-masthead);"
     >
-      <div class="flex items-center justify-between gap-4 pb-2.5">
-        <!-- Left: 22x22 Louvered Prism Brand Mark + 17px Wordmark + Latest Edition Micro-Date -->
+      <div class="masthead-inner flex items-center justify-between gap-4 pb-2.5">
+        <!-- Brand and latest edition date -->
         <div class="flex items-center gap-2.5">
           <button
             type="button"
@@ -387,7 +501,7 @@
             class="brand-trigger inline-flex items-center gap-2.5 text-left text-[var(--ink-primary)] focus:outline-none cursor-pointer"
             title="返回当期信号"
           >
-            <svg width="22" height="22" viewBox="0 0 22 22" fill="none" class="block shrink-0" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 22 22" fill="none" class="block shrink-0" aria-hidden="true">
               <path d="M11 1.6L2.2 11L11 20.4V13.9A2.9 2.9 0 0 1 11 8.1V1.6Z" fill="currentColor" />
               <g class="logo-louver-bars">
                 <path d="M13.35 4.1V17.9" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" />
@@ -396,28 +510,26 @@
               </g>
             </svg>
 
-            <span class="font-serif-en text-[17px] font-semibold tracking-[-0.02em] text-[var(--ink-primary)] leading-none">
+            <span class="brand-wordmark font-serif-en font-semibold tracking-[-0.02em] leading-none">
               MarkIntents
             </span>
           </button>
 
-          <!-- Micro Latest Active Signal Date Indicator -->
           <span
             id="mastheadEditionBadge"
-            class="font-mono-tech text-[11.5px] text-[var(--ink-muted)] select-none leading-none pt-[1px]"
+            class="font-mono-tech text-sm text-[var(--ink-muted)] select-none leading-none pt-[1px]"
           >
             · 11.13
           </span>
         </div>
 
-        <!-- Right: Pure Text Filter + 13x13 Native Pixel-Grid Theme Toggle -->
-        <div class="flex items-center gap-4 sm:gap-5">
-          <nav aria-label="内容维度筛选" class="flex items-center gap-4 sm:gap-5 text-[12.5px]">
+        <div class="masthead-controls flex items-center gap-2.5 sm:gap-5">
+          <nav aria-label="内容维度筛选" class="flex items-center gap-2.5 sm:gap-5 text-[15px]">
             <button type="button" data-filter="all" class="filter-tab is-active py-1 cursor-pointer focus:outline-none">
               全部
             </button>
             <button type="button" data-filter="primitive" class="filter-tab inline-flex items-center gap-1.5 py-1 cursor-pointer focus:outline-none">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="block shrink-0 text-[var(--color-primitive)]" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 12 12" fill="none" class="block shrink-0 text-[var(--color-primitive)]" aria-hidden="true">
                 <path d="M6 1.25L10.4 3.7L6 6.15L1.6 3.7L6 1.25Z" fill="currentColor" fill-opacity="0.92" />
                 <path d="M1.6 3.7V8.3L6 10.75L10.4 8.3V3.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M6 6.15V10.75" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" />
@@ -425,7 +537,7 @@
               <span>Primitives</span>
             </button>
             <button type="button" data-filter="insight" class="filter-tab inline-flex items-center gap-1.5 py-1 cursor-pointer focus:outline-none">
-              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" class="block shrink-0 text-[var(--color-insight)]" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 12 12" fill="none" class="block shrink-0 text-[var(--color-insight)]" aria-hidden="true">
                 <circle cx="6" cy="6" r="4.75" stroke="currentColor" stroke-width="1.2" />
                 <path d="M1.25 6H2.55M9.45 6H10.75" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" />
                 <circle cx="6" cy="6" r="1.85" fill="currentColor" />
@@ -434,7 +546,7 @@
             </button>
           </nav>
 
-          <span class="h-3 w-[1px] bg-[var(--border-hairline)] select-none" aria-hidden="true"></span>
+          <span class="masthead-divider h-3 w-[1px] bg-[var(--border-hairline)] select-none" aria-hidden="true"></span>
 
           <button
             type="button"
@@ -443,8 +555,7 @@
             aria-label="切换深浅色主题 (T)"
             title="切换深浅色主题 (T)"
           >
-            <!-- 13x13 Crescent Moon (Shown in Light Mode) -->
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="icon-moon block" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 13 13" fill="none" class="icon-moon block" aria-hidden="true">
               <path
                 d="M10.85 8.15A4.75 4.75 0 0 1 4.85 2.15a4.75 4.75 0 1 0 6 6Z"
                 stroke="currentColor"
@@ -453,8 +564,7 @@
                 stroke-linejoin="round"
               />
             </svg>
-            <!-- 13x13 Precision Sun Aperture (Shown in Dark Mode) -->
-            <svg width="13" height="13" viewBox="0 0 13 13" fill="none" class="icon-sun block" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 13 13" fill="none" class="icon-sun block" aria-hidden="true">
               <circle cx="6.5" cy="6.5" r="2.45" stroke="currentColor" stroke-width="1.2" />
               <path
                 d="M6.5 1.15V2.35M6.5 10.65V11.85M1.15 6.5H2.35M10.65 6.5H11.85M2.72 2.72L3.56 3.56M9.44 9.44L10.28 10.28M10.28 2.72L9.44 3.56M3.56 9.44L2.72 10.28"
@@ -1153,44 +1263,62 @@
       }
 
       // ========================================================================
-      // Single Signal Card Renderer (Strictly Exclusive Single Attribute)
+      // Latest edition rows and archive entries
       // ========================================================================
-      function renderSignalEntry(item, includeShortDate, isLastInGroup) {
+      function renderSignalEntry(item, isArchive, isLastInGroup) {
         var isInsight = item.kind === 'insight';
-        var badgeColor = isInsight ? 'text-[var(--color-insight)]' : 'text-[var(--color-primitive)]';
-        var badgeIcon = isInsight ? ICON_INSIGHT_12 : ICON_PRIMITIVE_12;
         var badgeLabel = isInsight ? 'Insight' : 'Primitive';
         var dividerClass = isLastInGroup ? '' : ' border-b border-[var(--border-hairline)]';
-        var headlineUrl = item.articleUrl || item.url;
+        var slug = escapeHtml(item.slug);
+        var permalink = ' href="#' + slug + '" data-slug-link="' + slug + '"';
+        var sourceUrl = escapeHtml(item.url);
+        var headlineUrl = item.articleUrl ? escapeHtml(item.articleUrl) : sourceUrl;
         var externalLinkAttrs = item.articleUrl ? '' : ' target="_blank" rel="noopener noreferrer"';
+        var headlineLink =
+          '<a href="' + headlineUrl + '"' + externalLinkAttrs + ' class="entry-headline-link inline">' +
+            '<span class="headline-text">' + escapeHtml(item.title) + '</span>' +
+            (item.articleUrl ? '' : ICON_OUTBOUND_11) +
+          '</a>';
+        var summary = formatInlineTokens(item.summary);
+        var evidenceHtml = renderEvidenceAnchor(item.evidence);
 
-        var metaLabel = includeShortDate
-          ? formatShortDotDate(item.date) + ' · ' + item.vendor + ' · ' + item.genre
-          : item.vendor + ' · ' + item.genre;
+        if (!isArchive) {
+          var kindClass = isInsight ? ' entry-kind--insight' : '';
+          return (
+            '<article id="' + slug + '" class="signal-entry signal-entry--latest' + dividerClass + '">' +
+              '<a' + permalink + ' class="entry-kind' + kindClass + '" title="本条资讯的链接">' + badgeLabel + '</a>' +
+              '<h2 class="entry-title">' + headlineLink + '</h2>' +
+              '<a href="' + sourceUrl + '" target="_blank" rel="noopener noreferrer" class="entry-source">' +
+                escapeHtml(item.vendor) +
+              '</a>' +
+              '<div class="entry-details space-y-1">' +
+                '<p class="entry-summary">' + summary + '</p>' +
+                evidenceHtml +
+              '</div>' +
+            '</article>'
+          );
+        }
+
+        var badgeColor = isInsight ? 'text-[var(--color-insight)]' : 'text-[var(--color-primitive)]';
+        var badgeIcon = isInsight ? ICON_INSIGHT_12 : ICON_PRIMITIVE_12;
+        var metaLabel = formatShortDotDate(item.date) + ' · ' + item.vendor + ' · ' + item.genre;
 
         var summaryHtml =
           '<p class="text-[13px] text-[var(--ink-body)] leading-[1.6] m-0">' +
             '<span class="inline-flex items-center align-[-1.5px] ' + badgeColor + ' mr-1.5 select-none" title="' + badgeLabel + '" aria-label="' + badgeLabel + '">' +
               badgeIcon +
             '</span>' +
-            formatInlineTokens(item.summary) +
+            summary +
           '</p>';
 
-        var evidenceHtml = renderEvidenceAnchor(item.evidence);
-
         return (
-          '<article id="' + escapeHtml(item.slug) + '" class="signal-entry py-3 sm:py-3.5' + dividerClass + '">' +
-            '<!-- Row 1: Flush-Left 14px Semibold Headline + Inline Vendor & Genre Meta -->' +
+          '<article id="' + slug + '" class="signal-entry py-3 sm:py-3.5' + dividerClass + '">' +
             '<h2 class="text-[14px] font-semibold text-[var(--ink-primary)] leading-[1.45] tracking-[-0.01em] m-0">' +
-              '<a href="' + escapeHtml(headlineUrl) + '"' + externalLinkAttrs + ' class="entry-headline-link inline">' +
-                '<span class="headline-text">' + escapeHtml(item.title) + '</span>' +
-                (item.articleUrl ? '' : ICON_OUTBOUND_11) +
-              '</a>' +
-              '<a href="#' + escapeHtml(item.slug) + '" data-slug-link="' + escapeHtml(item.slug) + '" class="inline-block font-mono-tech text-[11px] font-normal text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors ml-2 whitespace-nowrap no-underline">' +
+              headlineLink +
+              '<a' + permalink + ' class="inline-block font-mono-tech text-[11px] font-normal text-[var(--ink-muted)] hover:text-[var(--ink-primary)] transition-colors ml-2 whitespace-nowrap no-underline">' +
                 escapeHtml(metaLabel) +
               '</a>' +
             '</h2>' +
-            '<!-- Row 2: Strictly Single Run-In Attribute + Optional Primary Evidence -->' +
             '<div class="mt-1.5 space-y-1">' +
               summaryHtml +
               evidenceHtml +

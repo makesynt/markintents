@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  --bg-paper: #F8F7F3;
+  --bg-masthead: rgba(248, 247, 243, 0.90);
+  --ink-primary: #171715;
+  --ink-body: #2C2C29;
+  --ink-secondary: #575652;
+  --border-hairline: #E6E4DD;
+  --token-bg: #EFECE6;
+  --selection-bg: #E5E2D9;
+  --underline-hover: #C9C6BD;
+  --color-primitive: #3B5B78;
+  --color-insight: #2E6053;
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+  --font-brand: 'Newsreader', Georgia, 'Times New Roman', serif;
+  --font-headline: SimSun, 'Songti SC', STSong, 'Noto Serif SC', serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --headline-size: 1.125rem;
+  --caption-size: 0.8125rem;
+  --prose-width: 46rem;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --bg-paper: #131312;
+  --bg-masthead: rgba(19, 19, 18, 0.88);
+  --ink-primary: #ECEAE4;
+  --ink-body: #C2C0B8;
+  --ink-secondary: #9A9890;
+  --border-hairline: #252421;
+  --token-bg: #20201D;
+  --selection-bg: #2E2D28;
+  --underline-hover: #57554E;
+  --color-primitive: #7BA3C7;
+  --color-insight: #63AB97;
+}
+
+html {
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  scrollbar-gutter: stable;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-paper);
+  color: var(--ink-primary);
+  font-family: var(--font-ui);
+}
+
+::selection {
+  background-color: var(--selection-bg);
+  color: var(--ink-primary);
+}
+
+.site-shell {
+  width: min(calc(100% - 2rem), 63.375rem);
+  margin-inline: auto;
+}
+
+.brand-wordmark {
+  font-family: var(--font-brand);
+  font-size: 1.625rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.headline {
+  font-family: var(--font-headline);
+  font-size: var(--headline-size);
+  font-weight: 600;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.headline-latin {
+  font-family: 'Newsreader', Georgia, serif;
+  font-weight: 500;
+}
+
+.inline-token {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  background-color: var(--token-bg);
+  color: var(--ink-primary);
+  padding: 1px 4px;
+  border-radius: 3px;
+  letter-spacing: -0.015em;
+}
+
+@media (max-width: 37.5rem) {
+  :root {
+    --headline-size: 1rem;
+  }
+}

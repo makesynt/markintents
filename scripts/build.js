@@ -15,7 +15,14 @@ function escapeHtml(text) {
 }
 
 function renderInline(text) {
-  return escapeHtml(text).replace(/`([^`]+)`/g, '<code>$1</code>');
+  return escapeHtml(text).replace(/`([^`]+)`/g, '<code class="inline-token">$1</code>');
+}
+
+function renderArticleHeading(title) {
+  return title.split(/([\p{Script=Latin}0-9][\x20-\x7e\p{Script=Latin}]*)/u).map((part, index) => {
+    const text = escapeHtml(part);
+    return index % 2 ? `<span class="headline-latin">${text}</span>` : text;
+  }).join('');
 }
 
 function renderArticleBlock(block) {
@@ -28,6 +35,7 @@ function renderArticleBlock(block) {
 function renderArticle(template, signal, blocks) {
   const values = {
     title: escapeHtml(signal.title),
+    heading: renderArticleHeading(signal.title),
     description: escapeHtml(signal.summary.replace(/`/g, '')),
     summary: renderInline(signal.summary),
     date: escapeHtml(signal.date),
@@ -159,5 +167,6 @@ if (!page.includes('src="content.js"')) throw new Error('Missing content.js scri
 if (fs.existsSync(audioDir)) {
   fs.cpSync(audioDir, path.join(outputDir, 'audio'), { recursive: true });
 }
+fs.copyFileSync(path.join(root, 'site.css'), path.join(outputDir, 'site.css'));
 fs.writeFileSync(path.join(outputDir, 'index.html'), page.replace('src="content.js"', `src="${contentFile}"`));
 console.log(`Built ${signals.length} signals into dist/`);
